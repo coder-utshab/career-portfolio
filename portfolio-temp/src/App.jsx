@@ -19,6 +19,7 @@ const education = [
   },
 ];
 
+
 const certificates = [
   {
     title: "AI Fundamentals: Foundations for Understanding AI",
@@ -29,11 +30,11 @@ const certificates = [
     type: "AI & Technology",
   },
   {
-    title: "Certificate of Achievement",
-    institute: "Professional Learning Certificate",
-    duration: "See certificate for details",
+    title: "AWS Academy Graduate – Cloud Foundations",
+    institute: "AWS Academy",
+    duration: "20 Training Hours • Issued: 08/08/2026",
     image: "/certificates/1786459414887.jpg",
-    type: "Professional Learning",
+    type: "Cloud Computing",
   },
 ];
 
