@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "./App.css";
 
@@ -7,7 +8,7 @@ const education = [
     institute: "Parul University",
     location: "Vadodara, Gujarat, India",
     duration: "July 2024 – Present",
-    result: "Currently Studying",
+    result: "Currently Pursuing",
   },
   {
     title: "Diploma in Engineering",
@@ -21,15 +22,16 @@ const education = [
 const certificates = [
   {
     title: "AI Fundamentals: Foundations for Understanding AI",
-    institute: "Cisco Networking Academy in collaboration with IBM SkillsBuild",
+    institute:
+      "Cisco Networking Academy in collaboration with IBM SkillsBuild",
     duration: "Issued: September 29, 2026",
     image: "/certificates/Screenshot%202026-11-28%20234020.png",
     type: "AI & Technology",
   },
   {
     title: "Certificate of Achievement",
-    institute: "Certificate document",
-    duration: "View certificate for details",
+    institute: "Professional Learning Certificate",
+    duration: "See certificate for details",
     image: "/certificates/1786459414887.jpg",
     type: "Professional Learning",
   },
@@ -53,7 +55,7 @@ const projects = [
     number: "01",
     title: "Memorable Water Bottle",
     description:
-      "A React application built to explore and manage memorable water bottles.",
+      "A React-based project focused on building an interactive interface for exploring and managing water bottle information.",
     tech: "React.js",
     link: "https://github.com/coder-utshab/react-memorable-water-bottle",
   },
@@ -61,7 +63,7 @@ const projects = [
     number: "02",
     title: "Phone Hunter API",
     description:
-      "A phone information application using JavaScript and API integration.",
+      "A JavaScript application that uses API integration to fetch and display phone information in a user-friendly interface.",
     tech: "JavaScript • API",
     link: "https://github.com/coder-utshab/phone-hunter-api",
   },
@@ -69,7 +71,7 @@ const projects = [
     number: "03",
     title: "Smart Ticketing",
     description:
-      "A web development project focused on ticketing functionality.",
+      "A web development project focused on creating a ticketing experience through a practical and user-friendly interface.",
     tech: "Web Development",
     link: "https://github.com/coder-utshab/smart-tickiting",
   },
@@ -77,8 +79,8 @@ const projects = [
     number: "04",
     title: "Knowledge Cafe",
     description:
-      "A React project for exploring and displaying knowledge articles.",
-    tech: "React • Tailwind CSS",
+      "A React-based project for presenting and exploring article content with a clean and organized interface.",
+    tech: "React.js • Tailwind CSS",
     link: "https://github.com/coder-utshab/cd-react-knowledge-cafe-code-.-react",
   },
 ];
@@ -127,53 +129,72 @@ function App() {
           <div className="hero-content">
             <div className="available-tag">
               <span className="status-dot" />
-              Open to learning & opportunities
+              Open to Learning & Opportunities
             </div>
 
             <p className="hero-intro">HELLO, I&apos;M</p>
+
             <h1>
               Utshab Kumar
               <br />
               <span>Ghosh.</span>
             </h1>
+
             <h2>
-              B.Tech CSE Student <span>|</span> Aspiring Full Stack Developer
+              B.Tech CSE Student <span>|</span> Aspiring Web Developer
             </h2>
+
             <p className="hero-description">
-              I&apos;m a Computer Science student at Parul University,
-              passionate about building clean, responsive and user-friendly
-              web experiences. I enjoy learning new technologies and turning
-              ideas into practical projects.
+              I&apos;m a Computer Science and Engineering student at Parul
+              University with a strong interest in web development. I enjoy
+              creating clean, responsive and user-friendly web experiences
+              using modern technologies. I&apos;m always eager to learn,
+              improve my skills and turn ideas into practical projects.
             </p>
 
             <div className="hero-buttons">
               <a className="btn-primary" href="/resume.pdf" download>
                 Download CV <span>↓</span>
               </a>
+
               <a className="btn-secondary" href="#projects">
                 Explore Projects <span>↗</span>
               </a>
             </div>
 
             <div className="hero-socials">
-              <a href="https://github.com/coder-utshab" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a
+                href="https://github.com/coder-utshab"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub ↗
+              </a>
               <a href="mailto:ghoshutshob470@gmail.com">Email ↗</a>
-              <a href="https://wa.me/917430974244" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+              <a
+                href="https://wa.me/917430974244"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp ↗
+              </a>
             </div>
           </div>
 
           <div className="hero-visual" aria-label="Profile image">
             <div className="profile-orbit orbit-one" />
             <div className="profile-orbit orbit-two" />
+
             <div className="profile-circle">
               <img
                 src="/images/profile.png"
-                alt="Utshab Kumar Ghosh"
+                alt="Portrait of Utshab Kumar Ghosh"
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
               />
             </div>
+
             <div className="profile-floating-card card-code">
               <span>⌘</span>
               <div>
@@ -181,6 +202,7 @@ function App() {
                 <small>Building with care</small>
               </div>
             </div>
+
             <div className="profile-floating-card card-tech">
               <span>✦</span>
               <div>
@@ -188,6 +210,7 @@ function App() {
                 <small>Always learning</small>
               </div>
             </div>
+
             <span className="hero-decor decor-one" />
             <span className="hero-decor decor-two" />
           </div>
@@ -201,31 +224,43 @@ function App() {
         <section className="section about-section" id="about">
           <div className="section-heading">
             <p className="section-label">GET TO KNOW ME</p>
-            <h2>About <span>Me</span></h2>
+            <h2>
+              About <span>Me</span>
+            </h2>
             <p className="section-subtitle">
-              A little introduction about my journey and what I enjoy doing.
+              Get to know my background, interests and passion for technology.
             </p>
           </div>
 
           <div className="about-grid">
             <div className="about-main">
               <p className="about-lead">
-                Hello! I&apos;m <strong>Utshab Kumar Ghosh</strong>, a Computer
-                Science & Engineering student who loves technology and web
-                development.
+                Hello! I&apos;m <strong>Utshab Kumar Ghosh</strong>, a
+                Computer Science and Engineering student with a passion for
+                technology and web development.
               </p>
+
               <p>
-                I am currently pursuing my B.Tech at Parul University,
-                Vadodara. My learning journey includes front-end development,
-                programming fundamentals and building practical projects.
+                I am currently pursuing my B.Tech at Parul University in
+                Vadodara, Gujarat. My academic journey and hands-on practice
+                have helped me develop an interest in frontend development,
+                programming and building practical web applications.
               </p>
+
               <p>
-                I believe in continuous learning, problem solving and writing
-                simple, useful code. My goal is to grow as a developer and
-                contribute to meaningful software projects.
+                I enjoy exploring new technologies, solving problems and
+                improving my coding skills through projects. My goal is to
+                become a skilled web developer and contribute to building
+                useful, accessible and meaningful digital experiences.
               </p>
-              <a className="text-link" href="https://github.com/coder-utshab" target="_blank" rel="noreferrer">
-                Explore my GitHub <span>↗</span>
+
+              <a
+                className="text-link"
+                href="https://github.com/coder-utshab"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Explore My GitHub <span>↗</span>
               </a>
             </div>
 
@@ -234,8 +269,8 @@ function App() {
               <h3>Learning Today.</h3>
               <h3 className="highlight-green">Building Tomorrow.</h3>
               <p>
-                Focused on strengthening my development skills through
-                hands-on practice, projects and continuous improvement.
+                Growing through continuous learning, hands-on development
+                and practical project experience.
               </p>
             </div>
           </div>
@@ -245,22 +280,30 @@ function App() {
         <section className="section journey-section" id="journey">
           <div className="section-heading">
             <p className="section-label">MY BACKGROUND</p>
-            <h2>My <span>Journey</span></h2>
+            <h2>
+              My <span>Journey</span>
+            </h2>
             <p className="section-subtitle">
-              Education and certificates that are part of my learning journey.
+              My academic background and certifications reflect my commitment
+              to continuous learning.
             </p>
           </div>
 
           <div className="journey-tabs">
             <button
-              className={`tab-btn ${activeTab === "education" ? "active" : ""}`}
+              className={`tab-btn ${
+                activeTab === "education" ? "active" : ""
+              }`}
               onClick={() => setActiveTab("education")}
               type="button"
             >
               Education
             </button>
+
             <button
-              className={`tab-btn ${activeTab === "certificates" ? "active" : ""}`}
+              className={`tab-btn ${
+                activeTab === "certificates" ? "active" : ""
+              }`}
               onClick={() => setActiveTab("certificates")}
               type="button"
             >
@@ -276,6 +319,7 @@ function App() {
                     <span className="education-icon">🎓</span>
                     <span className="education-date">{item.duration}</span>
                   </div>
+
                   <h3>{item.title}</h3>
                   <h4>{item.institute}</h4>
                   <p className="education-location">{item.location}</p>
@@ -292,23 +336,42 @@ function App() {
                     type="button"
                     onClick={() => setSelectedCertificate(certificate)}
                     aria-label={`View ${certificate.title}`}
-                    style={{ width: "100%", padding: 0, border: 0, cursor: "pointer" }}
+                    style={{
+                      width: "100%",
+                      padding: 0,
+                      border: 0,
+                      cursor: "pointer",
+                    }}
                   >
-                    <img src={certificate.image} alt={certificate.title} />
-                    <span className="certificate-image-overlay">View Certificate ↗</span>
+                    <img
+                      src={certificate.image}
+                      alt={certificate.title}
+                    />
+                    <span className="certificate-image-overlay">
+                      View Certificate ↗
+                    </span>
                   </button>
+
                   <div className="certificate-content">
-                    <span className="certificate-tag">{certificate.type}</span>
+                    <span className="certificate-tag">
+                      {certificate.type}
+                    </span>
                     <h3>{certificate.title}</h3>
                     <h4>{certificate.institute}</h4>
                     <p>{certificate.duration}</p>
+
                     <button
                       className="certificate-link"
                       type="button"
                       onClick={() => setSelectedCertificate(certificate)}
-                      style={{ background: "none", border: 0, padding: 0, cursor: "pointer" }}
+                      style={{
+                        background: "none",
+                        border: 0,
+                        padding: 0,
+                        cursor: "pointer",
+                      }}
                     >
-                      View certificate ↗
+                      View Certificate ↗
                     </button>
                   </div>
                 </article>
@@ -321,16 +384,21 @@ function App() {
         <section className="section skills-section" id="skills">
           <div className="section-heading">
             <p className="section-label">WHAT I WORK WITH</p>
-            <h2>My <span>Skills</span></h2>
+            <h2>
+              My <span>Skills</span>
+            </h2>
             <p className="section-subtitle">
-              Technologies and tools I&apos;m learning and using in my projects.
+              Technologies and tools I have been learning and practicing
+              through my development projects.
             </p>
           </div>
 
           <div className="skills-grid">
             {skills.map((skill, index) => (
               <div className="skill-item" key={skill}>
-                <span className="skill-index">{String(index + 1).padStart(2, "0")}</span>
+                <span className="skill-index">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <span>{skill}</span>
                 <span className="skill-arrow">↗</span>
               </div>
@@ -342,9 +410,12 @@ function App() {
         <section className="section projects-section" id="projects">
           <div className="section-heading">
             <p className="section-label">SELECTED WORK</p>
-            <h2>Featured <span>Projects</span></h2>
+            <h2>
+              Featured <span>Projects</span>
+            </h2>
             <p className="section-subtitle">
-              A few projects from my development and learning journey.
+              A selection of projects where I have applied my development
+              knowledge and strengthened my practical skills.
             </p>
           </div>
 
@@ -355,19 +426,33 @@ function App() {
                   <span>{project.number} / PROJECT</span>
                   <span className="project-star">✳</span>
                 </div>
+
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+
                 <div className="project-bottom">
                   <span className="project-tech">{project.tech}</span>
-                  <a href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} on GitHub`}>↗</a>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open ${project.title} on GitHub`}
+                  >
+                    ↗
+                  </a>
                 </div>
               </article>
             ))}
           </div>
 
           <div className="all-projects">
-            <a className="btn-secondary" href="https://github.com/coder-utshab" target="_blank" rel="noreferrer">
-              More on GitHub <span>↗</span>
+            <a
+              className="btn-secondary"
+              href="https://github.com/coder-utshab"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Explore More on GitHub <span>↗</span>
             </a>
           </div>
         </section>
@@ -376,18 +461,36 @@ function App() {
         <section className="section contact-section" id="contact">
           <div className="contact-box">
             <p className="section-label">GET IN TOUCH</p>
-            <h2>Have a project in <span>mind?</span></h2>
+
+            <h2>
+              Have a project in <span>mind?</span>
+            </h2>
+
             <p>
-              I&apos;m always interested in learning, collaborating and
-              discussing new opportunities. Feel free to reach out.
+              Interested in connecting, sharing ideas or collaborating on
+              projects? I&apos;d be happy to hear from you. Feel free to get
+              in touch.
             </p>
-            <a className="btn-primary" href="mailto:ghoshutshob470@gmail.com">
+
+            <a
+              className="btn-primary"
+              href="mailto:ghoshutshob470@gmail.com"
+            >
               Say Hello <span>↗</span>
             </a>
+
             <div className="contact-details">
-              <a href="mailto:ghoshutshob470@gmail.com">ghoshutshob470@gmail.com</a>
+              <a href="mailto:ghoshutshob470@gmail.com">
+                ghoshutshob470@gmail.com
+              </a>
               <a href="tel:+917430974244">+91 7430974244</a>
-              <a href="https://wa.me/917430974244" target="_blank" rel="noreferrer">WhatsApp</a>
+              <a
+                href="https://wa.me/917430974244"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp
+              </a>
             </div>
           </div>
         </section>
@@ -398,15 +501,31 @@ function App() {
         <div className="footer-container">
           <div className="footer-top">
             <div className="footer-brand">
-              <a className="footer-logo" href="#home">Utshab<span>.</span></a>
+              <a className="footer-logo" href="#home">
+                Utshab<span>.</span>
+              </a>
+
               <p>
-                Computer Science student passionate about web development,
-                technology and continuous learning.
+                Computer Science and Engineering student passionate about
+                web development, technology and continuous learning.
               </p>
+
               <div className="footer-socials">
-                <a href="https://github.com/coder-utshab" target="_blank" rel="noreferrer">GitHub</a>
+                <a
+                  href="https://github.com/coder-utshab"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
                 <a href="mailto:ghoshutshob470@gmail.com">Email</a>
-                <a href="https://wa.me/917430974244" target="_blank" rel="noreferrer">WhatsApp</a>
+                <a
+                  href="https://wa.me/917430974244"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WhatsApp
+                </a>
               </div>
             </div>
 
@@ -421,16 +540,26 @@ function App() {
 
             <div className="footer-contact">
               <h3>Contact</h3>
-              <p>Let&apos;s connect and build something useful.</p>
-              <a className="footer-email" href="mailto:ghoshutshob470@gmail.com">
+              <p>
+                Have a question or an idea? Feel free to connect with me.
+              </p>
+              <a
+                className="footer-email"
+                href="mailto:ghoshutshob470@gmail.com"
+              >
                 ghoshutshob470@gmail.com
               </a>
             </div>
           </div>
 
           <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} Utshab Kumar Ghosh. All rights reserved.</p>
-            <a className="back-to-top" href="#home">Back to top ↑</a>
+            <p>
+              © {new Date().getFullYear()} Utshab Kumar Ghosh. All rights
+              reserved.
+            </p>
+            <a className="back-to-top" href="#home">
+              Back to Top ↑
+            </a>
           </div>
         </div>
       </footer>
@@ -486,6 +615,7 @@ function App() {
             >
               ×
             </button>
+
             <img
               src={selectedCertificate.image}
               alt={selectedCertificate.title}
