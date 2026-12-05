@@ -1,0 +1,48 @@
+.admin{display:flex;min-height:100vh;background:#0e100f;color:#e8ece6;font-family:inherit}
+.ad-side{width:230px;flex-shrink:0;padding:24px 16px;border-right:1px solid rgba(163,230,53,.18);display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
+.ad-logo{font-size:1.3rem;font-weight:700;color:#fff;text-decoration:none}
+.ad-logo span{color:#a3e635}.ad-logo small{font-size:.75rem;font-weight:400;color:#8a938a;margin-left:4px}
+.ad-view{display:block;color:#a3e635;text-decoration:none;font-size:.9rem;border:1px solid rgba(163,230,53,.35);border-radius:8px;padding:8px 12px;text-align:center}
+.ad-view:hover{background:rgba(163,230,53,.1)}
+.ad-side nav{display:flex;flex-direction:column;gap:4px}
+.ad-side nav button{text-align:left;background:none;border:0;color:#b8c0b6;padding:10px 12px;border-radius:8px;cursor:pointer;font:inherit}
+.ad-side nav button:hover{background:#171a18}
+.ad-side nav button.active{background:#a3e635;color:#10150b;font-weight:600}
+.ad-main{flex:1;padding:32px clamp(16px,4vw,48px);max-width:900px}
+.ad-main h1{margin:0 0 20px;font-size:1.7rem}
+.ad-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.ad-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.ad-stat{background:#141715;border:1px solid rgba(163,230,53,.2);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:2px}
+.ad-stat strong{font-size:2rem;color:#a3e635}.ad-stat small{color:#8a938a}
+.ad-note{color:#8a938a;max-width:60ch;line-height:1.6}
+.ad-form{display:flex;flex-direction:column;gap:16px;max-width:620px}
+.ad-field{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:#b8c0b6}
+.ad-field input[type=text],.ad-field textarea{background:#141715;border:1px solid #2a2f2b;border-radius:8px;padding:10px 12px;color:#fff;font:inherit}
+.ad-field input:focus,.ad-field textarea:focus,.ad-btn:focus-visible,.ad-side button:focus-visible{outline:2px solid #a3e635;outline-offset:2px}
+.ad-image{display:flex;flex-direction:column;gap:8px}.ad-image img{max-width:220px;border-radius:8px;background:#fff}
+.ad-check{display:flex;gap:8px;align-items:center}
+.ad-row{display:flex;gap:8px;flex-wrap:wrap}
+.ad-btn{background:#a3e635;color:#10150b;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.ad-btn.ghost{background:transparent;color:#e8ece6;border:1px solid #3a413b}
+.ad-btn.danger{background:transparent;color:#ff8a80;border:1px solid #5a2b27}
+.ad-btn.sm{padding:6px 10px;font-size:.85rem}.ad-btn:disabled{opacity:.4;cursor:default}
+.ad-ok{color:#a3e635}
+.ad-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ad-list li{background:#141715;border:1px solid #2a2f2b;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ad-item{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ad-pill{font-size:.75rem;padding:3px 10px;border-radius:99px;border:1px solid #3a413b;color:#8a938a;white-space:nowrap}
+.ad-pill.on{border-color:#a3e635;color:#a3e635}
+@media(max-width:720px){.admin{flex-direction:column}.ad-side{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid rgba(163,230,53,.18)}.ad-side nav{flex-direction:row;flex-wrap:wrap}}
+
+
+
+
+.ad-center{min-height:100vh;display:grid;place-items:center;background:#0e100f;color:#e8ece6;padding:20px}
+.ad-login{width:min(380px,100%);display:flex;flex-direction:column;gap:16px;background:#141715;border:1px solid rgba(163,230,53,.25);border-radius:14px;padding:28px}
+.ad-login h1{margin:0;font-size:1.5rem}
+.ad-login input{background:#0e100f;border:1px solid #2a2f2b;border-radius:8px;padding:10px 12px;color:#fff;font:inherit}
+.ad-login input:focus{outline:2px solid #a3e635;outline-offset:2px}
+.ad-error{color:#ff8a80;font-size:.9rem}
+.ad-toast{position:sticky;top:12px;z-index:5;margin-bottom:16px;padding:10px 14px;border-radius:8px;background:#1d2a12;border:1px solid #a3e635;color:#d9f99d}
+.ad-toast.bad{background:#2b1513;border-color:#ff8a80;color:#ffb4ab}
+.ad-user{margin-top:auto;display:flex;flex-direction:column;gap:8px;color:#8a938a;word-break:break-all}

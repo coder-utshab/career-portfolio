@@ -1,104 +1,44 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
-
-const education = [
-  {
-    title: "B.Tech in Computer Science & Engineering",
-    institute: "Parul University",
-    location: "Vadodara, Gujarat, India",
-    duration: "July 2024 – Present",
-    result: "Currently Pursuing",
-  },
-  {
-    title: "Diploma in Engineering",
-    institute: "Magura Polytechnic Institute",
-    location: "Magura, Bangladesh",
-    duration: "January 2018 – December 2022",
-    result: "CGPA: 4.46 / 5.00",
-  },
-];
-
-
-const certificates = [
-  {
-    title: "AI Fundamentals: Foundations for Understanding AI",
-    institute:
-      "Cisco Networking Academy in collaboration with IBM SkillsBuild",
-    duration: "Issued: September 29, 2026",
-    image: "/certificates/Screenshot%202026-11-28%20234020.png",
-    type: "AI & Technology",
-  },
-  {
-    title: "AWS Academy Graduate – Cloud Foundations",
-    institute: "AWS Academy",
-    duration: "20 Training Hours • Issued: 08/08/2026",
-    image: "/certificates/1786459414887.jpg",
-    type: "Cloud Computing",
-  },
-];
-
-const skills = [
-  "HTML5",
-  "CSS3",
-  "JavaScript",
-  "React.js",
-  "Java",
-  "Bootstrap",
-  "Tailwind CSS",
-  "Responsive Web Design",
-  "Flexbox",
-  "CSS Grid",
-];
-
-const projects = [
-  {
-    number: "01",
-    title: "Memorable Water Bottle",
-    description:
-      "A React-based project focused on building an interactive interface for exploring and managing water bottle information.",
-    tech: "React.js",
-    link: "https://github.com/coder-utshab/react-memorable-water-bottle",
-  },
-  {
-    number: "02",
-    title: "Phone Hunter API",
-    description:
-      "A JavaScript application that uses API integration to fetch and display phone information in a user-friendly interface.",
-    tech: "JavaScript • API",
-    link: "https://github.com/coder-utshab/phone-hunter-api",
-  },
-  {
-    number: "03",
-    title: "Smart Ticketing",
-    description:
-      "A web development project focused on creating a ticketing experience through a practical and user-friendly interface.",
-    tech: "Web Development",
-    link: "https://github.com/coder-utshab/smart-tickiting",
-  },
-  {
-    number: "04",
-    title: "Knowledge Cafe",
-    description:
-      "A React-based project for presenting and exploring article content with a clean and organized interface.",
-    tech: "React.js • Tailwind CSS",
-    link: "https://github.com/coder-utshab/cd-react-knowledge-cafe-code-.-react",
-  },
-];
+import Admin from "./Admin";
+import { useContent } from "./content";
 
 function App() {
+  const { profile, education, certificates, skills, projects } = useContent();
   const [activeTab, setActiveTab] = useState("education");
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const [hash, setHash] = useState(window.location.hash);
+
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  if (hash === "#/admin") return <Admin />;
 
   const closeMenu = () => setMenuOpen(false);
+
+  const nameParts = profile.name.trim().split(" ");
+  const lastName = nameParts.length > 1 ? nameParts.pop() : "";
+  const firstName = nameParts.join(" ");
+  const shortName = firstName.split(" ")[0];
+  const [roleA, roleB] = profile.role.split("|").map((part) => part.trim());
+  const whatsappHref = profile.whatsapp;
+  const telHref = `tel:${profile.phone.replace(/\s+/g, "")}`;
+
+  const liveEducation = education.filter((item) => item.published);
+  const liveCertificates = certificates.filter((item) => item.published);
+  const liveSkills = skills.filter((item) => item.published);
+  const liveProjects = projects.filter((item) => item.published);
 
   return (
     <div className="portfolio">
       {/* NAVBAR */}
       <header className="navbar">
         <a className="logo" href="#home" onClick={closeMenu}>
-          Utshab<span>.</span>
+          {shortName}<span>.</span>
         </a>
 
         <nav className={`nav-links ${menuOpen ? "show-menu" : ""}`}>
@@ -136,22 +76,26 @@ function App() {
             <p className="hero-intro">HELLO, I&apos;M</p>
 
             <h1>
-              Utshab Kumar
-              <br />
-              <span>Ghosh.</span>
+              {firstName}
+              {lastName && (
+                <>
+                  <br />
+                  <span>{lastName}.</span>
+                </>
+              )}
             </h1>
 
             <h2>
-              B.Tech CSE Student <span>|</span> Aspiring Web Developer
+              {roleA}
+              {roleB && (
+                <>
+                  {" "}
+                  <span>|</span> {roleB}
+                </>
+              )}
             </h2>
 
-            <p className="hero-description">
-              I&apos;m a Computer Science and Engineering student at Parul
-              University with a strong interest in web development. I enjoy
-              creating clean, responsive and user-friendly web experiences
-              using modern technologies. I&apos;m always eager to learn,
-              improve my skills and turn ideas into practical projects.
-            </p>
+            <p className="hero-description">{profile.about}</p>
 
             <div className="hero-buttons">
               <a className="btn-primary" href="/resume.pdf" download>
@@ -164,19 +108,11 @@ function App() {
             </div>
 
             <div className="hero-socials">
-              <a
-                href="https://github.com/coder-utshab"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href={profile.github} target="_blank" rel="noreferrer">
                 GitHub ↗
               </a>
-              <a href="mailto:ghoshutshob470@gmail.com">Email ↗</a>
-              <a
-                href="https://wa.me/917430974244"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href={`mailto:${profile.email}`}>Email ↗</a>
+              <a href={whatsappHref} target="_blank" rel="noreferrer">
                 WhatsApp ↗
               </a>
             </div>
@@ -188,8 +124,8 @@ function App() {
 
             <div className="profile-circle">
               <img
-                src="/images/profile.png"
-                alt="Portrait of Utshab Kumar Ghosh"
+                src={profile.photo}
+                alt={`Portrait of ${profile.name}`}
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
@@ -236,7 +172,7 @@ function App() {
           <div className="about-grid">
             <div className="about-main">
               <p className="about-lead">
-                Hello! I&apos;m <strong>Utshab Kumar Ghosh</strong>, a
+                Hello! I&apos;m <strong>{profile.name}</strong>, a
                 Computer Science and Engineering student with a passion for
                 technology and web development.
               </p>
@@ -257,7 +193,7 @@ function App() {
 
               <a
                 className="text-link"
-                href="https://github.com/coder-utshab"
+                href={profile.github}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -314,8 +250,8 @@ function App() {
 
           {activeTab === "education" ? (
             <div className="education-grid">
-              {education.map((item) => (
-                <article className="education-card" key={item.title}>
+              {liveEducation.map((item) => (
+                <article className="education-card" key={item.id}>
                   <div className="education-card-top">
                     <span className="education-icon">🎓</span>
                     <span className="education-date">{item.duration}</span>
@@ -330,8 +266,8 @@ function App() {
             </div>
           ) : (
             <div className="certificate-grid">
-              {certificates.map((certificate) => (
-                <article className="certificate-card" key={certificate.title}>
+              {liveCertificates.map((certificate) => (
+                <article className="certificate-card" key={certificate.id}>
                   <button
                     className="certificate-image-wrap"
                     type="button"
@@ -395,12 +331,12 @@ function App() {
           </div>
 
           <div className="skills-grid">
-            {skills.map((skill, index) => (
-              <div className="skill-item" key={skill}>
+            {liveSkills.map((skill, index) => (
+              <div className="skill-item" key={skill.id}>
                 <span className="skill-index">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span>{skill}</span>
+                <span>{skill.name}</span>
                 <span className="skill-arrow">↗</span>
               </div>
             ))}
@@ -421,10 +357,12 @@ function App() {
           </div>
 
           <div className="projects-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.number}>
+            {liveProjects.map((project, index) => (
+              <article className="project-card" key={project.id}>
                 <div className="project-top">
-                  <span>{project.number} / PROJECT</span>
+                  <span>
+                    {String(index + 1).padStart(2, "0")} / PROJECT
+                  </span>
                   <span className="project-star">✳</span>
                 </div>
 
@@ -449,7 +387,7 @@ function App() {
           <div className="all-projects">
             <a
               className="btn-secondary"
-              href="https://github.com/coder-utshab"
+              href={profile.github}
               target="_blank"
               rel="noreferrer"
             >
@@ -473,23 +411,14 @@ function App() {
               in touch.
             </p>
 
-            <a
-              className="btn-primary"
-              href="mailto:ghoshutshob470@gmail.com"
-            >
+            <a className="btn-primary" href={`mailto:${profile.email}`}>
               Say Hello <span>↗</span>
             </a>
 
             <div className="contact-details">
-              <a href="mailto:ghoshutshob470@gmail.com">
-                ghoshutshob470@gmail.com
-              </a>
-              <a href="tel:+917430974244">+91 7430974244</a>
-              <a
-                href="https://wa.me/917430974244"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <a href={telHref}>{profile.phone}</a>
+              <a href={whatsappHref} target="_blank" rel="noreferrer">
                 WhatsApp
               </a>
             </div>
@@ -503,7 +432,7 @@ function App() {
           <div className="footer-top">
             <div className="footer-brand">
               <a className="footer-logo" href="#home">
-                Utshab<span>.</span>
+                {shortName}<span>.</span>
               </a>
 
               <p>
@@ -512,19 +441,11 @@ function App() {
               </p>
 
               <div className="footer-socials">
-                <a
-                  href="https://github.com/coder-utshab"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href={profile.github} target="_blank" rel="noreferrer">
                   GitHub
                 </a>
-                <a href="mailto:ghoshutshob470@gmail.com">Email</a>
-                <a
-                  href="https://wa.me/917430974244"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href={`mailto:${profile.email}`}>Email</a>
+                <a href={whatsappHref} target="_blank" rel="noreferrer">
                   WhatsApp
                 </a>
               </div>
@@ -544,18 +465,15 @@ function App() {
               <p>
                 Have a question or an idea? Feel free to connect with me.
               </p>
-              <a
-                className="footer-email"
-                href="mailto:ghoshutshob470@gmail.com"
-              >
-                ghoshutshob470@gmail.com
+              <a className="footer-email" href={`mailto:${profile.email}`}>
+                {profile.email}
               </a>
             </div>
           </div>
 
           <div className="footer-bottom">
             <p>
-              © {new Date().getFullYear()} Utshab Kumar Ghosh. All rights
+              © {new Date().getFullYear()} {profile.name}. All rights
               reserved.
             </p>
             <a className="back-to-top" href="#home">
@@ -564,6 +482,13 @@ function App() {
           </div>
         </div>
       </footer>
+
+      {/* ADMIN BUTTON (local development only) */}
+      {import.meta.env.DEV && (
+        <a className="admin-fab" href="#/admin">
+          <span aria-hidden="true">⚙</span> Admin Dashboard
+        </a>
+      )}
 
       {/* CERTIFICATE PREVIEW */}
       {selectedCertificate && (

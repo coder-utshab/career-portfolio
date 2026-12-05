@@ -1675,3 +1675,46 @@ p, a, li, small, .section-subtitle, .hero-description {
     box-shadow: 0 15px 35px rgba(25,40,25,0.12);
   }
 }
+
+
+
+/* ===== ADMIN BUTTON (local development only) ===== */
+
+.admin-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #a3e635;
+  color: #10150b;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(25, 40, 25, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(25, 40, 25, 0.3);
+}
+
+.admin-fab:focus-visible {
+  outline: 3px solid #10150b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .admin-fab {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+}
