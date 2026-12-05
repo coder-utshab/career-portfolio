@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
 
 :root {
@@ -1718,3 +1719,18 @@ p, a, li, small, .section-subtitle, .hero-description {
     font-size: 0.85rem;
   }
 }
+
+
+
+
+/* ===== Soft periwinkle background #E4E7F6 ===== */
+:root{--soft-bg:#E4E7F6}
+
+/* সেকশনের ব্যাকগ্রাউন্ড (পুরনো ও নতুন দুই ডিজাইন) */
+.about-section,.skills-section,.contact-section,.soft{background:var(--soft-bg)}
+
+/* সার্টিফিকেট ছবির জায়গা */
+.certificate-image-wrap,.thumb{background:var(--soft-bg)}
+
+/* চাইলে পুরো সাইটের ব্যাকগ্রাউন্ডও এই রং করতে */
+/* html,body,.portfolio,.site{background:var(--soft-bg)} */
